@@ -10,11 +10,16 @@
 - TypeScript / JavaScript: https://github.com/izmir-open-data/izmir-open-data-js (Docs: https://izmir-open-data.github.io/izmir-open-data-js/)
 - Python: https://github.com/izmir-open-data/izmir-open-data-py (Docs: https://izmir-open-data.github.io/izmir-open-data-py/)
 - Go: https://github.com/izmir-open-data/izmir-open-data-go (Docs: https://izmir-open-data.github.io/izmir-open-data-go/)
-- Java 17: https://github.com/izmir-open-data/izmir-open-data-java
+- Java 17: https://github.com/izmir-open-data/izmir-open-data-java (Docs: https://izmir-open-data.github.io/izmir-open-data-java/)
+
+## Install
+- npm install izmir-open-data-js
+- pip install izmir-open-data-py
+- go get github.com/AtaCanYmc/izmir-open-data-go
 
 ## Live Map Applications
 - İzmir Açık Veri Haritaları: https://izmirharitalari.atacanymc.com.tr/ (Repo: https://github.com/izmir-open-data/izbb-acikveri-haritalari)
-- İzmir Nöbetçi Eczane Haritası: https://izmirnobetcieczaneharitasi.live (Repo: https://github.com/izmir-open-data/izmir-nobetci-eczane-haritasi)
+- İzmir Nöbetçi Eczane Haritası: https://izmirharitalari.atacanymc.com.tr/?map=nobetci-eczaneler (Repo: https://github.com/izmir-open-data/izmir-nobetci-eczane-haritasi)
 
 ## Official Upstream Data Sources
 - Municipal Open API: https://openapi.izmir.bel.tr/api/
