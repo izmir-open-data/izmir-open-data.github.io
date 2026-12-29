@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const stored = localStorage.getItem("color-scheme");
+      if (stored) {
+        document.querySelector('meta[name="color-scheme"]').content = stored;
+        document.documentElement.setAttribute("data-theme", stored);
+        document.documentElement.style.colorScheme = stored;
+      }
+    } catch (e) {}
+  </script>
+
+  <title>İzmir Open Data — Çok Dilli SDK, CLI, MCP ve Açık Veri Haritaları</title>
+  <meta name="description" content="İzmir Büyükşehir Belediyesi açık veri servisleri için TypeScript/JS, Python, Go ve Java 17 SDK'ları, CLI araçları, MCP sunucuları ve canlı harita uygulamaları.">
+  <link rel="canonical" href="https://izmir-open-data.github.io/">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="İzmir Open Data">
+  <meta property="og:url" content="https://izmir-open-data.github.io/">
+  <meta property="og:title" content="İzmir Open Data — Çok Dilli SDK, CLI, MCP ve Açık Veri Haritaları">
+  <meta property="og:description" content="İzmir Büyükşehir Belediyesi açık veri servisleri için TypeScript, Python, Go, Java SDK'ları ve canlı harita uygulamaları.">
+  <meta property="og:image" content="https://izmir-open-data.github.io/assets/banner.svg">
+  <meta property="og:locale" content="tr_TR">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="İzmir Open Data">
+  <meta name="twitter:description" content="İzmir açık verisi için 4 dilde SDK, CLI, MCP sunucuları ve etkileşimli haritalar.">
+  <meta name="twitter:image" content="https://izmir-open-data.github.io/assets/banner.svg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://izmir-open-data.github.io/#organization",
+        "name": "İzmir Open Data",
+        "url": "https://izmir-open-data.github.io/",
+        "logo": "https://izmir-open-data.github.io/assets/avatar.svg",
+        "sameAs": [
+          "https://github.com/izmir-open-data"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://izmir-open-data.github.io/#website",
+        "url": "https://izmir-open-data.github.io/",
+        "name": "İzmir Open Data",
+        "inLanguage": "tr",
+        "publisher": {
+          "@id": "https://izmir-open-data.github.io/#organization"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/svg+xml" href="assets/avatar.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="#top" class="brand-link" aria-label="İzmir Open Data Ana Sayfa">
+        <img src="assets/avatar.svg" alt="" width="34" height="34" class="brand-logo">
+        <span>İzmir Open Data</span>
+      </a>
+
+      <nav class="nav-menu" aria-label="Ana Gezinti">
+        <a href="#sdks" class="nav-link">SDK'lar</a>
+        <a href="#maps" class="nav-link">Haritalar</a>
+        <a href="#playground" class="nav-link">Canlı CKAN</a>
+        <a href="#mcp" class="nav-link">MCP</a>
+        <a href="#sources" class="nav-link">Veri Kaynakları</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Temayı değiştir">Tema</button>
+        <a href="https://github.com/izmir-open-data" class="btn-github" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Açık Kaynak Ekosistem · TypeScript · Python · Go · Java 17</div>
+          <h1>İzmir açık verisi için dört dilde tip güvenli SDK, CLI, MCP ve canlı haritalar.</h1>
+          <p class="hero-lead">
+            İzmir Büyükşehir Belediyesi'nin <code>openapi.izmir.bel.tr</code>, <code>acikveriwapi.izmir.bel.tr</code> ve
+            <code>acikveri.bizizmir.com</code> servislerini üretim kalitesinde istemciler ve etkileşimli harita uygulamalarıyla kullanın.
+          </p>
+          <div class="hero-actions">
+            <a href="#sdks" class="btn-primary">SDK Seç ve Başla</a>
+            <a href="#playground" class="btn-secondary">Canlı CKAN Ara</a>
+            <a href="#maps" class="btn-secondary">Canlı Haritalar</a>
+          </div>
+        </div>
+
+        <div class="hero-panel" aria-label="Ekosistem Özeti">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-val">4 Dil</span>
+              <span class="metric-label">TS/JS · Python · Go · Java</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">260+</span>
+              <span class="metric-label">CKAN Veri Seti</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">35+</span>
+              <span class="metric-label">Belediye Servis Modülü</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-val">2</span>
+              <span class="metric-label">Canlı Web Harita Uygulaması</span>
+            </div>
+          </div>
+          <div class="hero-note">
+            API anahtarı gerektirmez · Apache-2.0 açık kaynak · Bağımsız topluluk projesi
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sdks" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>SDK Ekosistemi</h2>
+            <p class="section-lead">Kullandığınız dili seçin, kurulum komutunu kopyalayın ve ilgili dokümantasyona geçin.</p>
+          </div>
+        </div>
+
+        <div class="sdk-tabs" role="tablist" aria-label="SDK Programlama Dilleri">
+          <button type="button" role="tab" id="tab-js" aria-controls="panel-js" aria-selected="true" class="sdk-tab active" data-sdk="js">TypeScript / JS</button>
+          <button type="button" role="tab" id="tab-py" aria-controls="panel-py" aria-selected="false" class="sdk-tab" data-sdk="py">Python</button>
+          <button type="button" role="tab" id="tab-go" aria-controls="panel-go" aria-selected="false" class="sdk-tab" data-sdk="go">Go</button>
+          <button type="button" role="tab" id="tab-java" aria-controls="panel-java" aria-selected="false" class="sdk-tab" data-sdk="java">Java 17</button>
+        </div>
+
+        <div class="sdk-panels">
+          <article role="tabpanel" id="panel-js" aria-labelledby="tab-js" class="sdk-panel active" data-panel="js">
+            <div class="panel-top">
+              <div>
+                <h3>izmir-open-data-js <span class="ver-pill" data-repo-version="izmir-open-data-js">v2.6.0</span></h3>
+                <p>35 servis ad alanı, CKAN sorgu oluşturucu, bellek içi TTL önbellek, retry, akış, GeoJSON, <code>izmir-cli</code> ve <code>izmir-mcp</code>.</p>
+              </div>
+              <div class="panel-links">
+                <a href="https://izmir-open-data.github.io/izmir-open-data-js/" class="btn-primary" target="_blank" rel="noopener noreferrer">Dokümantasyon</a>
+                <a href="https://github.com/izmir-open-data/izmir-open-data-js" class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="install-bar">
+              <code id="cmd-js">npm install izmir-open-data-js</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-js">Kopyala</button>
+            </div>
+            <pre><code>import { IzmirAPI, toGeoJSON } from "izmir-open-data-js";
+
+const api = new IzmirAPI({ cache: true, retry: true });
+const eczaneler = await api.eczaneler.getNobetciList();
+const geojson = toGeoJSON(eczaneler);
+console.log(`Nöbetçi eczane: ${geojson.features.length}`);</code></pre>
+          </article>
+
+          <article role="tabpanel" id="panel-py" aria-labelledby="tab-py" class="sdk-panel" data-panel="py" hidden>
+            <div class="panel-top">
+              <div>
+                <h3>izmir-open-data-py <span class="ver-pill" data-repo-version="izmir-open-data-py">v0.5.0</span></h3>
+                <p>Asenkron Python istemcisi, terminal CLI aracı ve yapay zeka istemcileri için yerleşik MCP sunucusu.</p>
+              </div>
+              <div class="panel-links">
+                <a href="https://izmir-open-data.github.io/izmir-open-data-py/" class="btn-primary" target="_blank" rel="noopener noreferrer">Dokümantasyon</a>
+                <a href="https://github.com/izmir-open-data/izmir-open-data-py" class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="install-bar">
+              <code id="cmd-py">pip install izmir-open-data</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-py">Kopyala</button>
+            </div>
+            <pre><code>import asyncio
+from izmir_open_data import IzmirAPI
+
+async def main():
+    async with IzmirAPI() as api:
+        eczaneler = await api.eczaneler.get_nobetci_list()
+        print(f"Nöbetçi eczane: {len(eczaneler)}")
+
+asyncio.run(main())</code></pre>
+          </article>
+
+          <article role="tabpanel" id="panel-go" aria-labelledby="tab-go" class="sdk-panel" data-panel="go" hidden>
+            <div class="panel-top">
+              <div>
+                <h3>izmir-open-data-go <span class="ver-pill" data-repo-version="izmir-open-data-go">v0.4.0</span></h3>
+                <p>Dış bağımlılığı olmayan Go SDK, hızlı tek ikili terminal aracı ve MCP sunucusu.</p>
+              </div>
+              <div class="panel-links">
+                <a href="https://izmir-open-data.github.io/izmir-open-data-go/" class="btn-primary" target="_blank" rel="noopener noreferrer">Dokümantasyon</a>
+                <a href="https://github.com/izmir-open-data/izmir-open-data-go" class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="install-bar">
+              <code id="cmd-go">go get github.com/izmir-open-data/izmir-open-data-go</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-go">Kopyala</button>
+            </div>
+            <pre><code>client := izmir.NewClient()
+pharmacies, err := client.Pharmacies.OnDuty(ctx)
+if err != nil {
+    log.Fatal(err)
+}
+fmt.Printf("Nöbetçi eczane: %d\n", len(pharmacies))</code></pre>
+          </article>
+
+          <article role="tabpanel" id="panel-java" aria-labelledby="tab-java" class="sdk-panel" data-panel="java" hidden>
+            <div class="panel-top">
+              <div>
+                <h3>izmir-open-data-java <span class="ver-pill" data-repo-version="izmir-open-data-java">v1.0.0</span></h3>
+                <p>Java 17 Records tabanlı, asenkron (`CompletableFuture`) ve tip güvenli kurumsal Java istemcisi.</p>
+              </div>
+              <div class="panel-links">
+                <a href="https://github.com/izmir-open-data/izmir-open-data-java#readme" class="btn-primary" target="_blank" rel="noopener noreferrer">Dokümantasyon</a>
+                <a href="https://github.com/izmir-open-data/izmir-open-data-java" class="btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+            <div class="install-bar">
+              <code id="cmd-java">git clone https://github.com/izmir-open-data/izmir-open-data-java.git && ./gradlew build</code>
+              <button type="button" class="copy-btn" data-copy-target="cmd-java">Kopyala</button>
+            </div>
+            <pre><code>IzmirClient client = IzmirClient.create();
+var pharmacies = client.eczaneler().getNobetciList().join();
+System.out.println("Nöbetçi eczane: " + pharmacies.size());</code></pre>
+          </article>
+        </div>
+
+        <div class="table-wrap matrix-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>SDK</th>
+                <th>Dil / Çalışma Zamanı</th>
+                <th>CLI</th>
+                <th>MCP Sunucusu</th>
+                <th>Canlı Site</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="https://github.com/izmir-open-data/izmir-open-data-js" target="_blank" rel="noopener noreferrer">izmir-open-data-js</a></td>
+                <td>TypeScript / Node &gt;= 22.12 + Browser</td>
+                <td><code>izmir-cli</code></td>
+                <td><code>izmir-mcp</code></td>
+                <td><a href="https://izmir-open-data.github.io/izmir-open-data-js/" target="_blank" rel="noopener noreferrer">/izmir-open-data-js/</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/izmir-open-data/izmir-open-data-py" target="_blank" rel="noopener noreferrer">izmir-open-data-py</a></td>
+                <td>Python 3 (Async)</td>
+                <td>Var</td>
+                <td>Var</td>
+                <td><a href="https://izmir-open-data.github.io/izmir-open-data-py/" target="_blank" rel="noopener noreferrer">/izmir-open-data-py/</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/izmir-open-data/izmir-open-data-go" target="_blank" rel="noopener noreferrer">izmir-open-data-go</a></td>
+                <td>Go (Zero-Dependency)</td>
+                <td>Var</td>
+                <td>Var</td>
+                <td><a href="https://izmir-open-data.github.io/izmir-open-data-go/" target="_blank" rel="noopener noreferrer">/izmir-open-data-go/</a></td>
+              </tr>
+              <tr>
+                <td><a href="https://github.com/izmir-open-data/izmir-open-data-java" target="_blank" rel="noopener noreferrer">izmir-open-data-java</a></td>
+                <td>Java 17 Records (Gradle)</td>
+                <td>—</td>
+                <td>—</td>
+                <td><a href="https://github.com/izmir-open-data/izmir-open-data-java#readme" target="_blank" rel="noopener noreferrer">GitHub README</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="maps" class="section">
+      <div class="container">
+        <h2>Canlı Açık Veri Haritaları</h2>
+        <p class="section-lead">İzmir açık veri servisleri üzerinde çalışan, doğrudan tarayıcıdan kullanılabilen etkileşimli uygulamalar.</p>
+
+        <div class="apps-grid">
+          <article class="app-card">
+            <div class="app-badge">PWA · Etkileşimli Harita</div>
+            <h3>İzmir Açık Veri Haritaları</h3>
+            <p>ESHOT, İZBAN, metro, parklar, kütüphaneler ve kentsel yaşam noktalarını tek harita arayüzünde filtreleyip keşfedin.</p>
+            <div class="app-actions">
+              <a href="https://izmirharitalari.atacanymc.com.tr/" class="btn-primary" target="_blank" rel="noopener noreferrer">Uygulamayı Aç</a>
+              <a href="https://github.com/izmir-open-data/izbb-acikveri-haritalari" class="btn-secondary" target="_blank" rel="noopener noreferrer">Kaynak Kod</a>
+            </div>
+          </article>
+
+          <article class="app-card">
+            <div class="app-badge">Konum Odaklı · Sağlık</div>
+            <h3>İzmir Nöbetçi Eczane Haritası</h3>
+            <p>İzmir genelindeki nöbetçi eczaneleri ilçe sınırlarına bağlı kalmadan en yakın konuma göre görüntüleyin ve yol tarifi alın.</p>
+            <div class="app-actions">
+              <a href="https://izmirnobetcieczaneharitasi.live" class="btn-primary" target="_blank" rel="noopener noreferrer">Uygulamayı Aç</a>
+              <a href="https://github.com/izmir-open-data/izmir-nobetci-eczane-haritasi" class="btn-secondary" target="_blank" rel="noopener noreferrer">Kaynak Kod</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="playground" class="section section-alt">
+      <div class="container">
+        <h2>Canlı İzmir CKAN Arama Demosu</h2>
+        <p class="section-lead">Tarayıcıdan doğrudan <code>acikveri.bizizmir.com/api/3/action/package_search</code> ucuna JSONP ile canlı sorgu gönderin.</p>
+        <div class="playground-box">
+          <form id="ckan-form" class="playground-controls">
+            <input type="text" id="ckan-query" value="otopark" placeholder="Örn: otopark, eshot, izsu, bisiklet, deprem..." aria-label="İzmir CKAN veri seti arama terimi">
+            <button type="submit" class="btn-primary">Sorgula</button>
+          </form>
+          <div class="preset-chips">
+            <button type="button" class="chip" data-query="otopark">Otopark</button>
+            <button type="button" class="chip" data-query="eshot">ESHOT</button>
+            <button type="button" class="chip" data-query="izsu">İZSU</button>
+            <button type="button" class="chip" data-query="bisiklet">Bisiklet</button>
+            <button type="button" class="chip" data-query="eczane">Eczane</button>
+            <button type="button" class="chip" data-query="deprem">Deprem</button>
+          </div>
+          <div id="ckan-status" class="playground-status" role="status" aria-live="polite">Hazır. Bir terim seçin veya arama yapın.</div>
+          <div id="ckan-results" class="playground-results"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mcp" class="section">
+      <div class="container mcp-grid">
+        <div>
+          <h2>Yapay Zeka Ajanları için MCP</h2>
+          <p class="section-lead">
+            Claude Desktop, Cursor, Windsurf veya Antigravity istemcinize <code>izmir-mcp</code> sunucusunu ekleyerek
+            İzmir açık verilerini doğal dille sorgulayın.
+          </p>
+          <ul class="check-list">
+            <li>CKAN kataloğu arama, şema inceleme ve Datastore filtreleme</li>
+            <li>Koordinata en yakın ESHOT durakları ve alan dağılım özetleri</li>
+            <li>JS, Python ve Go sürümlerinin tamamında standart stdio MCP desteği</li>
+          </ul>
+        </div>
+        <div class="mcp-code-box">
+          <div class="code-box-head">
+            <span>claude_desktop_config.json</span>
+            <button type="button" class="copy-btn" data-copy-target="mcp-config">Kopyala</button>
+          </div>
+          <pre><code id="mcp-config">{
+  "mcpServers": {
+    "izmir-open-data": {
+      "command": "npx",
+      "args": ["-y", "-p", "izmir-open-data-js", "izmir-mcp"]
+    }
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="sources" class="section section-alt">
+      <div class="container">
+        <h2>Resmi Veri Kaynakları</h2>
+        <div class="sources-grid">
+          <div class="source-card">
+            <h3>Belediye Open API</h3>
+            <code>https://openapi.izmir.bel.tr/api/</code>
+            <p>ESHOT, İZBAN, Metro, Tramvay, Vapur, BİSİM, Nöbetçi Eczaneler, CBS ve kültür servisleri.</p>
+          </div>
+          <div class="source-card">
+            <h3>Yeni Açık Veri API</h3>
+            <code>https://acikveriwapi.izmir.bel.tr/</code>
+            <p>İZSU baraj doluluk, su kalitesi ve OData servisleri.</p>
+          </div>
+          <div class="source-card">
+            <h3>CKAN Veri Portalı</h3>
+            <code>https://acikveri.bizizmir.com/api/3/action/</code>
+            <p>260+ kurumsal veri seti, CSV/JSON kaynakları ve sorgulanabilir Datastore tabloları.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/avatar.svg" alt="" width="24" height="24">
+          <strong>İzmir Open Data</strong>
+        </div>
+        <p class="footer-note">İzmir Büyükşehir Belediyesi ile resmi bağlantısı bulunmayan bağımsız açık kaynak topluluk organizasyonudur.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/izmir-open-data" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/izmir-open-data/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Katkı</a>
+        <a href="https://github.com/izmir-open-data/.github/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Güvenlik</a>
+        <a href="https://github.com/izmir-open-data/.github/blob/main/CODE_OF_CONDUCT.md" target="_blank" rel="noopener noreferrer">Davranış Kuralları</a>
+        <a href="llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

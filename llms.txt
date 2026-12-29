@@ -1,0 +1,22 @@
+# İzmir Open Data
+
+> Community open-source organization providing typed SDKs, CLI tools, MCP servers, and live interactive map apps for Izmir Metropolitan Municipality open-data APIs.
+
+## Portal
+- Home: https://izmir-open-data.github.io/
+- GitHub Organization: https://github.com/izmir-open-data
+
+## SDKs
+- TypeScript / JavaScript: https://github.com/izmir-open-data/izmir-open-data-js (Docs: https://izmir-open-data.github.io/izmir-open-data-js/)
+- Python: https://github.com/izmir-open-data/izmir-open-data-py (Docs: https://izmir-open-data.github.io/izmir-open-data-py/)
+- Go: https://github.com/izmir-open-data/izmir-open-data-go (Docs: https://izmir-open-data.github.io/izmir-open-data-go/)
+- Java 17: https://github.com/izmir-open-data/izmir-open-data-java
+
+## Live Map Applications
+- İzmir Açık Veri Haritaları: https://izmirharitalari.atacanymc.com.tr/ (Repo: https://github.com/izmir-open-data/izbb-acikveri-haritalari)
+- İzmir Nöbetçi Eczane Haritası: https://izmirnobetcieczaneharitasi.live (Repo: https://github.com/izmir-open-data/izmir-nobetci-eczane-haritasi)
+
+## Official Upstream Data Sources
+- Municipal Open API: https://openapi.izmir.bel.tr/api/
+- New Open Data API (İZSU / OData): https://acikveriwapi.izmir.bel.tr/
+- CKAN Open Data Portal: https://acikveri.bizizmir.com/api/3/action/
