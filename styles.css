@@ -20,18 +20,21 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; max-width: 100%; overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
 
 body {
   margin: 0;
+  max-width: 100%;
+  overflow-x: clip;
   font-family: var(--font-sans);
   background: var(--bg-page);
   color: var(--text);
   line-height: 1.6;
 }
+img { max-width: 100%; height: auto; }
 
 a { color: var(--brand); text-decoration: none; }
 a:hover { text-decoration: underline; }
@@ -136,7 +139,8 @@ pre code { background: transparent; padding: 0; color: inherit; font-size: 0.85r
 .btn-secondary:hover { border-color: var(--brand); text-decoration: none; }
 
 .hero { padding: 3.75rem 0 3rem; }
-.hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 2rem; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: 2rem; align-items: center; }
+.hero-grid > *, .apps-grid > *, .mcp-grid > *, .sources-grid > * { min-width: 0; }
 .eyebrow {
   font-family: var(--font-mono);
   font-size: 0.82rem;
@@ -216,13 +220,15 @@ pre code { background: transparent; padding: 0; color: inherit; font-size: 0.85r
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  max-width: 100%;
   background: var(--bg-surface);
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 0.55rem 0.85rem;
   margin-bottom: 1rem;
 }
-.install-bar code { background: transparent; overflow-x: auto; white-space: nowrap; }
+.install-bar code { flex: 1; min-width: 0; background: transparent; overflow-x: auto; white-space: nowrap; }
+.install-bar .copy-btn { flex-shrink: 0; }
 
 .matrix-wrap { margin-top: 1.75rem; }
 .table-wrap { overflow-x: auto; }

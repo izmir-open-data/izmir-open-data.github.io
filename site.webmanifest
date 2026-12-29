@@ -1,0 +1,25 @@
+{
+  "name": "İzmir Open Data",
+  "short_name": "İzmir Open Data",
+  "description": "İzmir Büyükşehir Belediyesi açık veri servisleri için çok dilli SDK'lar, CLI araçları, MCP sunucuları ve canlı harita uygulamaları.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07101e",
+  "theme_color": "#0284c7",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/assets/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

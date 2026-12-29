@@ -17,21 +17,33 @@
 
   <title>İzmir Open Data — Çok Dilli SDK, CLI, MCP ve Açık Veri Haritaları</title>
   <meta name="description" content="İzmir Büyükşehir Belediyesi açık veri servisleri için TypeScript/JS, Python, Go ve Java 17 SDK'ları, CLI araçları, MCP sunucuları ve canlı harita uygulamaları.">
+  <meta name="keywords" content="izmir açık veri, izmir open data, izbb api, eshot api, izban api, izsu api, ckan, typescript sdk, python sdk, go sdk, java sdk, mcp server, nöbetçi eczane haritası">
+  <meta name="author" content="İzmir Open Data">
+  <meta name="theme-color" content="#07101e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
   <link rel="canonical" href="https://izmir-open-data.github.io/">
-  <meta name="robots" content="index, follow">
+  <link rel="alternate" hreflang="tr" href="https://izmir-open-data.github.io/">
+  <link rel="alternate" hreflang="x-default" href="https://izmir-open-data.github.io/">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="İzmir Open Data">
   <meta property="og:url" content="https://izmir-open-data.github.io/">
   <meta property="og:title" content="İzmir Open Data — Çok Dilli SDK, CLI, MCP ve Açık Veri Haritaları">
   <meta property="og:description" content="İzmir Büyükşehir Belediyesi açık veri servisleri için TypeScript, Python, Go, Java SDK'ları ve canlı harita uygulamaları.">
-  <meta property="og:image" content="https://izmir-open-data.github.io/assets/banner.svg">
+  <meta property="og:image" content="https://izmir-open-data.github.io/assets/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="İzmir Open Data — TypeScript, Python, Go, Java 17 SDK ve canlı açık veri haritaları">
   <meta property="og:locale" content="tr_TR">
+  <meta property="og:locale:alternate" content="en_US">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="İzmir Open Data">
-  <meta name="twitter:description" content="İzmir açık verisi için 4 dilde SDK, CLI, MCP sunucuları ve etkileşimli haritalar.">
-  <meta name="twitter:image" content="https://izmir-open-data.github.io/assets/banner.svg">
+  <meta name="twitter:title" content="İzmir Open Data — Çok Dilli SDK, CLI, MCP ve Haritalar">
+  <meta name="twitter:description" content="İzmir açık verisi için 4 dilde tip güvenli SDK, CLI, MCP sunucuları ve etkileşimli haritalar.">
+  <meta name="twitter:image" content="https://izmir-open-data.github.io/assets/og-image.png">
+  <meta name="twitter:image:alt" content="İzmir Open Data ekosistem bannerı">
 
   <script type="application/ld+json">
   {
@@ -42,7 +54,12 @@
         "@id": "https://izmir-open-data.github.io/#organization",
         "name": "İzmir Open Data",
         "url": "https://izmir-open-data.github.io/",
-        "logo": "https://izmir-open-data.github.io/assets/avatar.svg",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://izmir-open-data.github.io/assets/favicon-512x512.png",
+          "width": 512,
+          "height": 512
+        },
         "sameAs": [
           "https://github.com/izmir-open-data"
         ]
@@ -52,16 +69,90 @@
         "@id": "https://izmir-open-data.github.io/#website",
         "url": "https://izmir-open-data.github.io/",
         "name": "İzmir Open Data",
+        "description": "İzmir Büyükşehir Belediyesi açık veri servisleri için çok dilli SDK'lar, CLI araçları, MCP sunucuları ve canlı harita uygulamaları.",
         "inLanguage": "tr",
         "publisher": {
           "@id": "https://izmir-open-data.github.io/#organization"
         }
+      },
+      {
+        "@type": "ItemList",
+        "name": "İzmir Open Data Projeleri",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "izmir-open-data-js",
+              "programmingLanguage": "TypeScript",
+              "codeRepository": "https://github.com/izmir-open-data/izmir-open-data-js",
+              "url": "https://izmir-open-data.github.io/izmir-open-data-js/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "izmir-open-data-py",
+              "programmingLanguage": "Python",
+              "codeRepository": "https://github.com/izmir-open-data/izmir-open-data-py",
+              "url": "https://izmir-open-data.github.io/izmir-open-data-py/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "izmir-open-data-go",
+              "programmingLanguage": "Go",
+              "codeRepository": "https://github.com/izmir-open-data/izmir-open-data-go",
+              "url": "https://izmir-open-data.github.io/izmir-open-data-go/"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareSourceCode",
+              "name": "izmir-open-data-java",
+              "programmingLanguage": "Java",
+              "codeRepository": "https://github.com/izmir-open-data/izmir-open-data-java"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "WebApplication",
+              "name": "İzmir Açık Veri Haritaları",
+              "url": "https://izmirharitalari.atacanymc.com.tr/",
+              "applicationCategory": "NavigationApplication"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "WebApplication",
+              "name": "İzmir Nöbetçi Eczane Haritası",
+              "url": "https://izmirnobetcieczaneharitasi.live",
+              "applicationCategory": "HealthApplication"
+            }
+          }
+        ]
       }
     ]
   }
   </script>
 
-  <link rel="icon" type="image/svg+xml" href="assets/avatar.svg">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" type="image/svg+xml" href="/assets/avatar.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
